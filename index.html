@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5">
+<meta name="theme-color" content="#132318">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Mpanampy an-tsaha ho an'ny mpamboly voasary — miasa na tsy misy Internet aza.">
+<title>Fambolena Voasary by APP Mada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,560;9..144,650;9..144,780&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-deep:#132318;
+  --bg-panel:#1c3325;
+  --bg-panel-2:#24402f;
+  --bg-panel-3:#2c4a37;
+  --cream:#f3eedc;
+  --cream-dim:#d9d2ba;
+  --citrus:#e8871e;
+  --citrus-light:#f4a83e;
+  --leaf:#a8c256;
+  --soil:#a97a4a;
+  --danger:#e0674f;
+  --muted:#8fa898;
+  --line: rgba(243,238,220,0.09);
+  --shadow: 0 18px 40px -18px rgba(0,0,0,0.55);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg-deep);
+  color:var(--cream);
+  font-family:'Public Sans', sans-serif;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+.bg-pattern{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(232,135,30,0.10), transparent 40%),
+    radial-gradient(circle at 92% 15%, rgba(168,194,86,0.08), transparent 38%),
+    radial-gradient(circle at 50% 100%, rgba(168,194,86,0.06), transparent 45%);
+}
+.bg-pattern svg{position:absolute; inset:0; width:100%; height:100%; opacity:0.05;}
+
+h1,h2,h3,h4{font-family:'Fraunces', serif; font-weight:650; letter-spacing:-0.01em;}
+.eyebrow{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--citrus-light); font-weight:500;
+}
+a{color:inherit;}
+
+/* ---------- TOPBAR ---------- */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1.5rem;
+  padding:0.9rem 1.8rem;
+  background:rgba(19,35,24,0.86);
+  backdrop-filter: blur(14px);
+  border-bottom:1px solid var(--line);
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex; align-items:center; gap:0.65rem;
+  font-family:'Fraunces', serif; font-weight:650; font-size:1.15rem;
+}
+.brand .mark{
+  width:34px; height:34px; border-radius:9px;
+  background:linear-gradient(155deg, var(--citrus), #c15f1c);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 14px -4px rgba(232,135,30,0.6);
+  flex-shrink:0;
+}
+.brand .mark svg{width:19px; height:19px;}
+.brand small{
+  display:block; font-family:'IBM Plex Mono', monospace; font-size:0.62rem;
+  color:var(--muted); font-weight:500; letter-spacing:0.06em; text-transform:none;
+}
+nav.tabs{
+  display:flex; gap:0.25rem; flex-wrap:wrap;
+  background:var(--bg-panel);
+  padding:0.3rem; border-radius:12px;
+  border:1px solid var(--line);
+}
+nav.tabs button{
+  font-family:'Public Sans', sans-serif; font-weight:600; font-size:0.82rem;
+  color:var(--muted); background:transparent; border:none; cursor:pointer;
+  padding:0.5rem 0.85rem; border-radius:8px;
+  transition:all .2s ease;
+  white-space:nowrap;
+}
+nav.tabs button:hover{color:var(--cream); background:var(--bg-panel-2);}
+nav.tabs button.active{color:var(--bg-deep); background:var(--citrus);}
+
+main{position:relative; z-index:1; max-width:1120px; margin:0 auto; padding:0 1.8rem 5rem;}
+.panel{display:none; animation:fadeUp .5s ease;}
+.panel.active{display:block;}
+@keyframes fadeUp{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+
+/* ---------- HERO ---------- */
+.hero{
+  padding:4.2rem 0 2.5rem;
+  display:grid; grid-template-columns: 1.15fr 0.85fr; gap:2.5rem; align-items:center;
+}
+.hero h1{font-size:clamp(2.1rem, 4.2vw, 3.1rem); line-height:1.08; margin:0.7rem 0 1rem;}
+.hero h1 em{font-style:italic; color:var(--citrus-light);}
+.hero p{color:var(--cream-dim); font-size:1.02rem; line-height:1.6; max-width:46ch;}
+.hero-actions{display:flex; gap:0.8rem; margin-top:1.6rem; flex-wrap:wrap;}
+.btn{
+  font-family:'Public Sans',sans-serif; font-weight:700; font-size:0.88rem;
+  padding:0.75rem 1.3rem; border-radius:10px; border:1px solid transparent;
+  cursor:pointer; transition:all .2s ease; display:inline-flex; align-items:center; gap:0.5rem;
+}
+.btn-primary{background:var(--citrus); color:#1a1408;}
+.btn-primary:hover{background:var(--citrus-light); transform:translateY(-1px);}
+.btn-ghost{background:transparent; border-color:var(--line); color:var(--cream);}
+.btn-ghost:hover{border-color:var(--leaf); color:var(--leaf);}
+
+.hero-orb{
+  position:relative; aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #ffb347, #e8871e 55%, #a9540f 100%);
+  box-shadow: 0 30px 60px -20px rgba(232,135,30,0.45), inset -18px -18px 40px rgba(0,0,0,0.25);
+  display:flex; align-items:center; justify-content:center;
+  max-width:280px; margin:0 auto;
+}
+.hero-orb::before{
+  content:''; position:absolute; inset:14%; border-radius:50%;
+  border:2px dashed rgba(255,255,255,0.25);
+  animation:spin 40s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.hero-orb span{font-family:'IBM Plex Mono',monospace; color:rgba(0,0,0,0.55); font-size:0.7rem; text-align:center; letter-spacing:0.08em;}
+
+.quick-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-top:1rem;}
+.quick-card{
+  background:var(--bg-panel); border:1px solid var(--line); border-radius:14px;
+  padding:1.2rem 1.1rem; cursor:pointer; transition:all .2s ease;
+}
+.quick-card:hover{background:var(--bg-panel-2); border-color:var(--citrus); transform:translateY(-3px); box-shadow:var(--shadow);}
+.quick-card .ico{width:30px; height:30px; margin-bottom:0.8rem; color:var(--citrus-light);}
+.quick-card h4{font-size:0.95rem; margin-bottom:0.3rem;}
+.quick-card p{font-size:0.78rem; color:var(--muted); line-height:1.4;}
+
+/* ---------- SECTION HEADERS ---------- */
+.section-head{padding:3rem 0 1.6rem; border-bottom:1px solid var(--line); margin-bottom:2rem;}
+.section-head h2{font-size:clamp(1.6rem,3vw,2.2rem); margin-top:0.5rem;}
+.section-head p{color:var(--cream-dim); max-width:60ch; margin-top:0.6rem; line-height:1.55;}
+
+/* ---------- CARD GRID GENERIC ---------- */
+.grid{display:grid; gap:1.1rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--bg-panel); border:1px solid var(--line); border-radius:16px; padding:1.5rem;
+  transition:all .25s ease;
+}
+.card:hover{border-color:rgba(232,135,30,0.35); box-shadow:var(--shadow);}
+.card h3{font-size:1.08rem; margin-bottom:0.6rem; display:flex; align-items:center; gap:0.55rem;}
+.card h3 svg{width:19px; height:19px; color:var(--citrus-light); flex-shrink:0;}
+.card ul{padding-left:1.1rem; color:var(--cream-dim); font-size:0.88rem; line-height:1.65;}
+.card p{color:var(--cream-dim); font-size:0.88rem; line-height:1.6;}
+.tag{
+  display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:0.68rem;
+  padding:0.2rem 0.55rem; border-radius:20px; background:var(--bg-panel-2);
+  color:var(--leaf); margin-bottom:0.7rem; letter-spacing:0.03em;
+}
+
+/* ---------- KARAZANY variety cards ---------- */
+.variety-card{position:relative; overflow:hidden;}
+.variety-card .stripe{position:absolute; top:0; left:0; width:5px; height:100%; background:var(--citrus);}
+.variety-card.lime .stripe{background:var(--leaf);}
+.variety-card.pomelo .stripe{background:#f2c14e;}
+.variety-list{display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.9rem;}
+.chip{
+  font-size:0.74rem; padding:0.32rem 0.7rem; border-radius:20px;
+  background:var(--bg-panel-2); border:1px solid var(--line); color:var(--cream-dim);
+}
+.origin-note{
+  margin-top:1.6rem; background:var(--bg-panel); border:1px solid var(--line); border-radius:16px;
+  padding:1.4rem 1.6rem; display:flex; gap:1rem; align-items:flex-start;
+}
+.origin-note svg{width:26px; height:26px; color:var(--leaf); flex-shrink:0; margin-top:0.15rem;}
+.origin-note p{color:var(--cream-dim); font-size:0.9rem; line-height:1.65;}
+
+/* ---------- TOETR'ANDRO ---------- */
+.stat-row{display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;}
+.stat-box{
+  flex:1; min-width:150px; background:var(--bg-panel); border:1px solid var(--line);
+  border-radius:14px; padding:1.2rem; text-align:center;
+}
+.stat-box .num{font-family:'Fraunces',serif; font-size:1.9rem; color:var(--citrus-light); font-weight:650;}
+.stat-box .lbl{font-size:0.76rem; color:var(--muted); margin-top:0.2rem; font-family:'IBM Plex Mono',monospace;}
+.calendar-strip{display:grid; grid-template-columns:repeat(12,1fr); gap:0.35rem; margin-top:1.6rem;}
+.cal-cell{
+  aspect-ratio:1; border-radius:8px; background:var(--bg-panel-2); border:1px solid var(--line);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.2rem;
+  font-family:'IBM Plex Mono',monospace; font-size:0.62rem; color:var(--muted); text-align:center;
+}
+.cal-cell.plant{background:rgba(232,135,30,0.22); border-color:var(--citrus); color:var(--citrus-light);}
+.cal-cell.prune{background:rgba(168,194,86,0.2); border-color:var(--leaf); color:var(--leaf);}
+.cal-legend{display:flex; gap:1.4rem; margin-top:0.9rem; flex-wrap:wrap;}
+.cal-legend span{font-size:0.78rem; color:var(--cream-dim); display:flex; align-items:center; gap:0.4rem;}
+.dot{width:10px; height:10px; border-radius:3px; display:inline-block;}
+
+/* ---------- FAMBOLY / calculator ---------- */
+.calc-wrap{
+  background:var(--bg-panel); border:1px solid var(--line); border-radius:20px;
+  padding:2rem; display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-top:1.6rem;
+}
+.calc-controls label{font-size:0.78rem; color:var(--muted); font-family:'IBM Plex Mono',monospace; letter-spacing:0.04em; text-transform:uppercase;}
+.variety-choice{display:flex; flex-direction:column; gap:0.6rem; margin:0.7rem 0 1.5rem;}
+.v-opt{
+  display:flex; justify-content:space-between; align-items:center;
+  border:1px solid var(--line); border-radius:12px; padding:0.8rem 1rem; cursor:pointer;
+  transition:all .2s ease; background:var(--bg-panel-2);
+}
+.v-opt:hover{border-color:var(--citrus);}
+.v-opt.selected{border-color:var(--citrus); background:rgba(232,135,30,0.14);}
+.v-opt .vname{font-weight:600; font-size:0.9rem;}
+.v-opt .vspace{font-family:'IBM Plex Mono',monospace; font-size:0.76rem; color:var(--citrus-light);}
+.area-input{display:flex; align-items:center; gap:0.6rem; margin-top:0.4rem;}
+.area-input input{
+  flex:1; background:var(--bg-deep); border:1px solid var(--line); border-radius:10px;
+  padding:0.7rem 0.9rem; color:var(--cream); font-family:'IBM Plex Mono',monospace; font-size:1rem;
+}
+.area-input input:focus{outline:none; border-color:var(--citrus);}
+.area-input span{font-size:0.85rem; color:var(--muted);}
+.result-box{
+  margin-top:1.4rem; background:var(--bg-panel-3); border-radius:14px; padding:1.2rem 1.4rem;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.result-box .rnum{font-family:'Fraunces',serif; font-size:2rem; color:var(--citrus-light); font-weight:650;}
+.result-box .rlbl{font-size:0.76rem; color:var(--muted); font-family:'IBM Plex Mono',monospace; text-align:right;}
+.calc-visual{display:flex; align-items:center; justify-content:center; flex-direction:column;}
+.calc-visual svg{width:100%; max-width:280px;}
+.calc-visual .cap{font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--muted); margin-top:0.8rem; text-align:center;}
+
+.steps{counter-reset:step; margin-top:1.6rem; display:flex; flex-direction:column; gap:0.9rem;}
+.step{
+  display:flex; gap:1rem; background:var(--bg-panel); border:1px solid var(--line);
+  border-radius:14px; padding:1.1rem 1.3rem; align-items:flex-start;
+}
+.step .snum{
+  counter-increment:step; font-family:'Fraunces',serif; font-weight:650; color:var(--citrus);
+  font-size:1.3rem; min-width:28px;
+}
+.step .snum::before{content: counter(step);}
+.step p{color:var(--cream-dim); font-size:0.88rem; line-height:1.55;}
+.step strong{color:var(--cream);}
+
+/* ---------- VOKATRA ---------- */
+.lifecycle{display:flex; align-items:center; margin-top:2rem; position:relative;}
+.lifecycle .track{position:absolute; left:0; right:0; top:50%; height:2px; background:var(--line); transform:translateY(-50%);}
+.lc-point{
+  flex:1; position:relative; text-align:center; z-index:1;
+}
+.lc-point .node{
+  width:16px; height:16px; border-radius:50%; background:var(--bg-deep); border:3px solid var(--citrus);
+  margin:0 auto 0.9rem;
+}
+.lc-point h4{font-family:'Fraunces',serif; font-size:1.1rem; color:var(--citrus-light);}
+.lc-point p{font-size:0.78rem; color:var(--muted); margin-top:0.3rem;}
+
+/* ---------- DIAGNOSTIKA ---------- */
+.symptom-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:0.9rem; margin-top:1.6rem;}
+.symptom-btn{
+  text-align:left; background:var(--bg-panel); border:1px solid var(--line); border-radius:14px;
+  padding:1.1rem 1.2rem; cursor:pointer; transition:all .2s ease; color:var(--cream);
+  font-family:'Public Sans',sans-serif;
+}
+.symptom-btn:hover{border-color:var(--citrus); background:var(--bg-panel-2);}
+.symptom-btn.active{border-color:var(--citrus); background:rgba(232,135,30,0.15);}
+.symptom-btn .sico{font-size:1.4rem; margin-bottom:0.6rem; display:block;}
+.symptom-btn .stitle{font-weight:700; font-size:0.9rem; display:block; margin-bottom:0.3rem;}
+.symptom-btn .ssub{font-size:0.76rem; color:var(--muted); line-height:1.4;}
+
+.diagnosis-panel{
+  margin-top:1.8rem; background:var(--bg-panel); border:1px solid var(--citrus); border-radius:18px;
+  padding:1.8rem 2rem; display:none;
+}
+.diagnosis-panel.show{display:block; animation:fadeUp .4s ease;}
+.diagnosis-panel .dtag{color:var(--danger); font-family:'IBM Plex Mono',monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em;}
+.diagnosis-panel h3{font-size:1.35rem; margin:0.5rem 0 1.1rem;}
+.diag-cols{display:grid; grid-template-columns:1fr 1fr; gap:1.6rem;}
+.diag-cols h5{font-family:'IBM Plex Mono',monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--leaf); margin-bottom:0.6rem;}
+.diag-cols ul{padding-left:1.1rem; color:var(--cream-dim); font-size:0.88rem; line-height:1.7;}
+
+footer{
+  text-align:center; padding:2.5rem 1.5rem 3rem; color:var(--muted); font-size:0.78rem;
+  border-top:1px solid var(--line); margin-top:3rem; position:relative; z-index:1;
+  font-family:'IBM Plex Mono',monospace;
+}
+
+/* ---------- LOCK / PREMIUM UI ---------- */
+.lock-badge{
+  display:inline-flex; align-items:center; gap:0.3rem;
+  font-size:0.64rem; background:rgba(224,103,79,0.16); color:var(--danger);
+  padding:0.18rem 0.55rem; border-radius:20px; margin-left:0.5rem;
+  font-family:'IBM Plex Mono',monospace; letter-spacing:0.03em; vertical-align:middle;
+}
+.quick-card .lock-badge{display:block; width:fit-content; margin:0.7rem 0 0;}
+.lock-badge.hidden-badge{display:none !important;}
+.locked-teaser{
+  margin-top:1.6rem; border:1px dashed var(--danger); border-radius:16px;
+  padding:2rem; text-align:center; background:rgba(224,103,79,0.06);
+}
+.locked-teaser svg{width:34px; height:34px; color:var(--danger); margin-bottom:0.8rem;}
+.locked-teaser h4{font-size:1.15rem; margin-bottom:0.5rem;}
+.locked-teaser p{color:var(--cream-dim); font-size:0.86rem; max-width:44ch; margin:0 auto 1.2rem;}
+
+.auth-overlay{
+  position:fixed; inset:0; z-index:200; background:rgba(8,16,11,0.92);
+  backdrop-filter:blur(8px); display:none; align-items:center; justify-content:center; padding:1.5rem;
+}
+.auth-overlay.show{display:flex;}
+.auth-box{
+  background:var(--bg-panel); border:1px solid var(--citrus); border-radius:22px;
+  max-width:420px; width:100%; padding:2.2rem 2rem 2rem; position:relative; box-shadow:var(--shadow);
+  animation:fadeUp .35s ease;
+}
+.auth-close{
+  position:absolute; top:1rem; right:1.1rem; background:none; border:none; color:var(--muted);
+  font-size:1.3rem; cursor:pointer; line-height:1;
+}
+.auth-close:hover{color:var(--cream);}
+.auth-icon{
+  width:56px; height:56px; border-radius:50%; background:rgba(232,135,30,0.16);
+  display:flex; align-items:center; justify-content:center; margin:0 auto 1.1rem; color:var(--citrus-light);
+}
+.auth-icon svg{width:26px; height:26px;}
+.auth-box h3{text-align:center; font-size:1.25rem; margin-bottom:0.3rem;}
+.auth-box .sub{text-align:center; color:var(--muted); font-size:0.8rem; margin-bottom:1.3rem;}
+.device-box{
+  background:var(--bg-deep); border:1px solid var(--line); border-radius:12px;
+  padding:0.9rem; text-align:center; margin-bottom:1.2rem;
+}
+.device-box .lbl{
+  font-family:'IBM Plex Mono',monospace; font-size:0.64rem; text-transform:uppercase;
+  color:var(--muted); letter-spacing:0.08em;
+}
+.device-box .idval{
+  font-family:'IBM Plex Mono',monospace; font-size:1.55rem; font-weight:600;
+  color:var(--citrus-light); letter-spacing:0.1em; margin-top:0.3rem;
+}
+.auth-instructions{
+  background:var(--bg-panel-2); border:1px solid var(--line); border-radius:12px;
+  padding:1rem 1.1rem; margin-bottom:1.2rem; font-size:0.85rem; color:var(--cream-dim); line-height:1.6;
+}
+.auth-instructions strong{color:var(--citrus-light);}
+.price-row{
+  display:flex; justify-content:space-between; align-items:center;
+  margin-top:0.7rem; padding-top:0.7rem; border-top:1px solid var(--line);
+}
+.price-row .plbl{font-size:0.78rem; color:var(--muted); font-weight:600;}
+.price-badge{
+  background:var(--citrus); color:#1a1408; padding:0.3rem 0.75rem; border-radius:20px;
+  font-weight:700; font-size:0.85rem; font-family:'IBM Plex Mono',monospace;
+}
+.auth-input{
+  width:100%; background:var(--bg-deep); border:1px solid var(--line); border-radius:10px;
+  padding:0.85rem 1rem; color:var(--cream); font-family:'IBM Plex Mono',monospace; font-size:1.05rem;
+  text-align:center; text-transform:uppercase; margin-bottom:0.9rem; letter-spacing:0.05em;
+}
+.auth-input:focus{outline:none; border-color:var(--citrus);}
+.auth-submit{
+  width:100%; padding:0.85rem; border-radius:10px; background:var(--citrus); color:#1a1408;
+  font-weight:700; border:none; cursor:pointer; font-size:0.92rem; transition:all .2s ease;
+  display:flex; align-items:center; justify-content:center; gap:0.5rem;
+}
+.auth-submit:hover{background:var(--citrus-light); transform:translateY(-1px);}
+.auth-foot{text-align:center; font-size:0.68rem; color:var(--muted); margin-top:1rem; font-family:'IBM Plex Mono',monospace;}
+
+/* ---------- OFFLINE BADGE ---------- */
+.offline-badge{
+  display:inline-flex; align-items:center; gap:0.45rem; font-family:'IBM Plex Mono',monospace;
+  font-size:0.7rem; color:var(--leaf); background:rgba(168,194,86,0.12); border:1px solid rgba(168,194,86,0.3);
+  padding:0.35rem 0.8rem; border-radius:20px; margin-top:1.2rem;
+}
+.offline-badge .pulse{width:7px; height:7px; border-radius:50%; background:var(--leaf); flex-shrink:0;
+  box-shadow:0 0 0 0 rgba(168,194,86,0.6); animation:pulse 2s infinite;}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(168,194,86,0.5);}
+  70%{box-shadow:0 0 0 7px rgba(168,194,86,0);}
+  100%{box-shadow:0 0 0 0 rgba(168,194,86,0);}
+}
+
+/* ---------- GLOSSARY ---------- */
+.glossary{margin-top:1.6rem; display:flex; flex-direction:column; gap:0.6rem;}
+.gloss-item{
+  background:var(--bg-panel); border:1px solid var(--line); border-radius:12px; overflow:hidden;
+}
+.gloss-item summary{
+  cursor:pointer; list-style:none; padding:0.9rem 1.1rem; display:flex; justify-content:space-between;
+  align-items:center; font-weight:600; font-size:0.9rem; color:var(--cream);
+}
+.gloss-item summary::-webkit-details-marker{display:none;}
+.gloss-item summary .arrow{color:var(--citrus-light); transition:transform .2s ease;}
+.gloss-item[open] summary .arrow{transform:rotate(180deg);}
+.gloss-item .gbody{padding:0 1.1rem 1rem; color:var(--cream-dim); font-size:0.85rem; line-height:1.6;}
+
+/* ---------- KAHIE / JOURNAL ---------- */
+.journal-form{
+  background:var(--bg-panel); border:1px solid var(--line); border-radius:16px; padding:1.4rem; margin-top:1.6rem;
+}
+.journal-form label{font-family:'IBM Plex Mono',monospace; font-size:0.72rem; text-transform:uppercase; color:var(--muted); letter-spacing:0.05em;}
+.journal-form input[type="date"], .journal-form textarea{
+  width:100%; background:var(--bg-deep); border:1px solid var(--line); border-radius:10px;
+  padding:0.75rem 0.9rem; color:var(--cream); font-family:'Public Sans',sans-serif; font-size:0.9rem;
+  margin:0.4rem 0 1rem; resize:vertical;
+}
+.journal-form input[type="date"]:focus, .journal-form textarea:focus{outline:none; border-color:var(--citrus);}
+.journal-list{display:flex; flex-direction:column; gap:0.8rem; margin-top:1.6rem;}
+.journal-entry{
+  background:var(--bg-panel); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.3rem;
+  display:flex; justify-content:space-between; gap:1rem; align-items:flex-start;
+}
+.journal-entry .jdate{font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--citrus-light); margin-bottom:0.4rem;}
+.journal-entry p{color:var(--cream-dim); font-size:0.88rem; line-height:1.55;}
+.journal-entry button{
+  background:none; border:none; color:var(--danger); cursor:pointer; font-size:0.75rem;
+  font-family:'IBM Plex Mono',monospace; flex-shrink:0; padding:0.3rem 0.5rem;
+}
+.journal-entry button:hover{text-decoration:underline;}
+.journal-empty{color:var(--muted); font-size:0.85rem; text-align:center; padding:2rem 1rem; font-style:italic;}
+
+/* ---------- FINANCIAL ESTIMATOR ---------- */
+.fin-wrap{
+  background:var(--bg-panel); border:1px solid var(--line); border-radius:20px; padding:2rem; margin-top:1.6rem;
+}
+.fin-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1rem;}
+.fin-field label{font-family:'IBM Plex Mono',monospace; font-size:0.68rem; text-transform:uppercase; color:var(--muted); letter-spacing:0.04em; display:block; margin-bottom:0.4rem;}
+.fin-field input{
+  width:100%; background:var(--bg-deep); border:1px solid var(--line); border-radius:10px;
+  padding:0.7rem 0.85rem; color:var(--cream); font-family:'IBM Plex Mono',monospace; font-size:0.92rem;
+}
+.fin-field input:focus{outline:none; border-color:var(--citrus);}
+.fin-results{display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.6rem;}
+.fin-box{background:var(--bg-panel-3); border-radius:14px; padding:1.1rem 1.3rem;}
+.fin-box .flbl{font-family:'IBM Plex Mono',monospace; font-size:0.68rem; text-transform:uppercase; color:var(--muted);}
+.fin-box .fnum{font-family:'Fraunces',serif; font-size:1.5rem; color:var(--citrus-light); font-weight:650; margin-top:0.3rem;}
+.fin-note{font-size:0.76rem; color:var(--muted); margin-top:1.2rem; line-height:1.5;}
+
+/* ---------- BOTTOM MOBILE NAV ---------- */
+.bottom-nav{
+  display:none;
+  position:fixed; bottom:0; left:0; right:0; z-index:60;
+  background:rgba(19,35,24,0.96); backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  padding:0.4rem 0.3rem calc(0.4rem + env(safe-area-inset-bottom));
+  overflow-x:auto; -webkit-overflow-scrolling:touch;
+  gap:0.15rem;
+}
+.bottom-nav::-webkit-scrollbar{display:none;}
+.bottom-nav .btab{
+  flex:1 0 auto; min-width:64px; display:flex; flex-direction:column; align-items:center; gap:0.25rem;
+  background:none; border:none; color:var(--muted); padding:0.4rem 0.3rem; border-radius:10px;
+  font-family:'Public Sans',sans-serif; font-size:0.62rem; font-weight:600; position:relative;
+}
+.bottom-nav .btab svg{width:19px; height:19px;}
+.bottom-nav .btab.active{color:var(--citrus-light); background:var(--bg-panel-2);}
+.bottom-nav .btab .blk{
+  position:absolute; top:2px; right:8px; width:7px; height:7px; border-radius:50%; background:var(--danger);
+}
+.bottom-nav .btab.active .blk, .bottom-nav .btab.unlocked-hide .blk{display:none;}
+
+@media(max-width:880px){
+  body{padding-bottom:4.7rem;}
+  .bottom-nav{display:flex;}
+  .topbar nav.tabs{display:none;}
+  .hero{grid-template-columns:1fr;}
+  .quick-grid{grid-template-columns:repeat(2,1fr);}
+  .grid-3{grid-template-columns:1fr;}
+  .grid-2{grid-template-columns:1fr;}
+  .calc-wrap{grid-template-columns:1fr;}
+  .symptom-grid{grid-template-columns:1fr;}
+  .diag-cols{grid-template-columns:1fr;}
+  .lifecycle{flex-direction:column; gap:1.6rem;}
+  .lifecycle .track{display:none;}
+  .fin-grid{grid-template-columns:1fr;}
+  .fin-results{grid-template-columns:1fr;}
+  main{padding:0 1.1rem 3rem;}
+  .calendar-strip{grid-template-columns:repeat(6,1fr);}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important;}
+}
+</style>
+</head>
+<body>
+
+<!-- AUTH / UNLOCK MODAL -->
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-box">
+    <button class="auth-close" onclick="closeAuthModal()">&times;</button>
+    <div class="auth-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+    </div>
+    <h3>Fitaovana Premium</h3>
+    <p class="sub">Mila kaody fanaovana activation ny fitaovana be dia be ity</p>
+
+    <div class="device-box">
+      <div class="lbl">ID Appareil (tokana)</div>
+      <div class="idval" id="displayDeviceId">-- --</div>
+    </div>
+
+    <div class="auth-instructions">
+      Alefaso SMS any amin'ny laharana <strong>034 97 429 61</strong> ny ID eo ambony mba ahazoanao ny kaody fanalefahana (code d'activation).
+      <div class="price-row">
+        <span class="plbl">Sarany fanalefahana</span>
+        <span class="price-badge">10.000 Ar</span>
+      </div>
+    </div>
+
+    <input type="text" id="authInput" class="auth-input" placeholder="Ampidiro ny kaody eto">
+    <button class="auth-submit" onclick="verifyCode()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg>
+      HAMARINO / VALIDER
+    </button>
+    <div class="auth-foot">Fambolena Voasary by APP Mada — Fandraisana tokana isaky ny finday</div>
+  </div>
+</div>
+
+<div class="bg-pattern">
+<svg viewBox="0 0 800 600" preserveAspectRatio="none">
+  <path d="M0,300 Q200,250 400,300 T800,300" stroke="#a8c256" stroke-width="1" fill="none"/>
+  <path d="M0,400 Q200,350 400,400 T800,400" stroke="#e8871e" stroke-width="1" fill="none"/>
+</svg>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="8" fill="#fff6e8"/><path d="M12 5c1-2 3-3 5-2" stroke="#1c3325" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </div>
+    <div>
+      Fambolena Voasary
+      <small>by APP Mada</small>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button data-tab="home" class="tab active">Fandraisana</button>
+    <button data-tab="karazany" class="tab">Karazany</button>
+    <button data-tab="toetrandro" class="tab">Toetr'andro</button>
+    <button data-tab="famboly" class="tab">Famboly<span class="lock-badge">🔒 10.000 Ar</span></button>
+    <button data-tab="vokatra" class="tab">Vokatra</button>
+    <button data-tab="diagnostika" class="tab">Diagnostika<span class="lock-badge">🔒 10.000 Ar</span></button>
+    <button data-tab="kahie" class="tab">Kahie</button>
+  </nav>
+</header>
+
+<nav class="bottom-nav">
+  <button class="btab tab active" data-tab="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>
+    Fandraisana
+  </button>
+  <button class="btab tab" data-tab="karazany">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21c-4-1-7-4-7-9 0-4 3-7 7-9 4 2 7 5 7 9 0 5-3 8-7 9z"/></svg>
+    Karazany
+  </button>
+  <button class="btab tab" data-tab="toetrandro">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3"/></svg>
+    Toetr'andro
+  </button>
+  <button class="btab tab" data-tab="famboly">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h16M8 20V10M16 20V6M8 10l-3-3M16 6l3-3"/></svg>
+    Famboly<span class="blk"></span>
+  </button>
+  <button class="btab tab" data-tab="vokatra">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 8l9-5 9 5"/></svg>
+    Vokatra
+  </button>
+  <button class="btab tab" data-tab="diagnostika">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7"/><path d="M12 8v4l3 2"/></svg>
+    Diagnostika<span class="blk"></span>
+  </button>
+  <button class="btab tab" data-tab="kahie">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h13a2 2 0 0 1 2 2v14l-3-2-3 2-3-2-3 2-3-2V4z"/></svg>
+    Kahie
+  </button>
+</nav>
+
+<main>
+
+  <!-- HOME -->
+  <section id="home" class="panel active">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Mpanampy an-tsaha</span>
+        <h1>Ny <em>voasary</em> tsara indrindra, avy amin'ny tany ka hatramin'ny sobiky.</h1>
+        <p>Fitaovana miaraka aminao hatramin'ny fisafidianana karazana, fitrandrahana ny tany, ka hatramin'ny fitiliana aretina mamely ny hazo voasarinao. Notsipirihina ho an'ny mpamboly eto Madagasikara.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="goTo('famboly')">Kajio ny toko-hazo ilaina</button>
+          <button class="btn btn-ghost" onclick="goTo('diagnostika')">Fantaro ny aretina</button>
+        </div>
+        <div class="offline-badge"><span class="pulse"></span> Miasa na tsy misy Internet — voarakitra ao anaty findainao ny angona</div>
+      </div>
+      <div class="hero-orb">
+        <span>ANKAPOBENY<br>NY VOASARY</span>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+      <div class="quick-card" onclick="goTo('karazany')">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c-4-1-7-4-7-9 0-4 3-7 7-9 4 2 7 5 7 9 0 5-3 8-7 9z"/><path d="M12 3v18"/></svg>
+        <h4>Karazany</h4>
+        <p>Citronnier, limettier, pomélo &amp; ny fianakavian'ny voasary</p>
+      </div>
+      <div class="quick-card" onclick="goTo('toetrandro')">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+        <h4>Toetr'andro</h4>
+        <p>Mari-pana, orana, tany ary vanim-potoana ilaina</p>
+      </div>
+      <div class="quick-card" onclick="goTo('famboly')">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h16M8 20V10M16 20V6M8 10l-3-3M16 6l3-3"/></svg>
+        <h4>Kajy elanelana</h4>
+        <p>Isao ny hazo ilaina araka ny velaran-tanimbolenao</p>
+        <span class="lock-badge">🔒 10.000 Ar</span>
+      </div>
+      <div class="quick-card" onclick="goTo('diagnostika')">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="7"/><path d="M12 8v4l3 2"/></svg>
+        <h4>Diagnostika</h4>
+        <p>Safidio ny soritr'aretina hitanao dia ahitana vahaolana</p>
+        <span class="lock-badge">🔒 10.000 Ar</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- KARAZANY -->
+  <section id="karazany" class="panel">
+    <div class="section-head">
+      <span class="eyebrow">01 — Ny fianakaviana</span>
+      <h2>Karazana voasary indrindra fambolena</h2>
+      <p>Avy any Azia no niaviana ny voasary, ary efa tafiditra teto Madagasikara talohan'ny taonjato faha-16. Ao anatin'ny fianakaviany dia misy ny laoranjy, ny voasary makirana, ny mandarinina, ny paomelao (na voasaribe/voahangibe) ary ny matsitso — izay heverina ho tena "makirana".</p>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card variety-card citron"><div class="stripe"></div>
+        <span class="tag">Citronnier — Makirana / Tsoha madiro</span>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/></svg>Citronnier</h3>
+        <p>Mamokatra mandavan-taona ("hita mandavataona"), tsara amin'ny toe-tany maro.</p>
+        <div class="variety-list">
+          <span class="chip">Quatre saisons</span>
+          <span class="chip">Lisbon officinalis</span>
+          <span class="chip">Villa franca</span>
+        </div>
+      </div>
+
+      <div class="card variety-card lime"><div class="stripe"></div>
+        <span class="tag">Limettier</span>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/></svg>Limettier</h3>
+        <p>Tsy mahatanty ny hatsiaka be, fa mamokatra mandavan-taona koa.</p>
+        <div class="variety-list">
+          <span class="chip">Citron gallet</span>
+          <span class="chip">Mexicaine</span>
+          <span class="chip">Meyer</span>
+          <span class="chip">Matsitso</span>
+        </div>
+      </div>
+
+      <div class="card variety-card pomelo"><div class="stripe"></div>
+        <span class="tag">Pomélo</span>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/></svg>Pomélo</h3>
+        <p>Mavokely ny nofony ary tsy misy voany — voankazo lehibe amin'ny fianakaviana.</p>
+        <div class="variety-list">
+          <span class="chip">Ruby</span>
+          <span class="chip">Marsh seedless</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="origin-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+      <p><strong style="color:var(--cream)">Fahalalana tsotra:</strong> Ny teny hoe "voasary" dia manondro fianakaviana midadasika: laoranjy, voasary makirana, mandarinina, paomelao (voasaribe/voahangibe) ary matsitso. Samy manana ny toetrany sy ny karazany tsara indrindra ho fambolena isaky ny toerana.</p>
+    </div>
+
+    <div class="section-head" style="border-top:1px solid var(--line); margin-top:2.6rem; padding-top:2.6rem;">
+      <span class="eyebrow">Fanazavana</span>
+      <h2>Teny teknika ilaina fantatra</h2>
+      <p>Kitapo teny fohy ho fanazavana ny teny teknika hita ao amin'ny application.</p>
+    </div>
+    <div class="glossary">
+      <details class="gloss-item">
+        <summary>Baiboho <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="gbody">Tany maivana sady lonaka, matetika eny amoron-drano, tsara ho an'ny fambolena voasary satria lali-nofo ary tsy mora ritra.</div>
+      </details>
+      <details class="gloss-item">
+        <summary>Endrika kaopy (gobelet) <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="gbody">Fomba fandratsanana ny hazo mba hanana endrika toa kaopy, misokatra afovoany, hidirian'ny masoandro sy rivotra tsara kokoa.</div>
+      </details>
+      <details class="gloss-item">
+        <summary>Areti-molaly <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="gbody">Molaly mainty manarona ny ravina, vokatry ny ranoka mamy avoakan'ny bibikely mpanimba toy ny varangabintsika na pondy.</div>
+      </details>
+      <details class="gloss-item">
+        <summary>Zana-kazo <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="gbody">Hazo kely mbola tanora, vao avy nambolena na avy tamin'ny fambolena zana-kazo, mbola tsy mamokatra.</div>
+      </details>
+      <details class="gloss-item">
+        <summary>Fihotazana <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="gbody">Fizotry ny fitomboan'ny hazo hatramin'ny fahavokarany, ka hatramin'ny faharetany manome vokatra.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- TOETR'ANDRO -->
+  <section id="toetrandro" class="panel">
+    <div class="section-head">
+      <span class="eyebrow">02 — Ny tany sy ny andro</span>
+      <h2>Toe-javatra ilaina alohan'ny hamboly</h2>
+      <p>Aleo ijerena tsara ny toerana alohan'ny fambolena: mari-pana, rotsak'orana, ary ny toetry ny tany dia miantoka ny fahombiazan'ny voly.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3"/></svg>Toetr'andro</h3>
+        <ul>
+          <li>Tany mafana no mety amin'ny voasary — tsy mahatanty hatsiaka be.</li>
+          <li>Marimpana antoniny ilaina.</li>
+          <li>Rotsak'orana ilaina: eo amin'ny 120mm isam-bolana.</li>
+        </ul>
+        <div class="stat-row">
+          <div class="stat-box"><div class="num">14–39°C</div><div class="lbl">MARIMPANA MEDY</div></div>
+          <div class="stat-box"><div class="num">120mm</div><div class="lbl">ORANA / VOLANA</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2c4 5 7 9 7 13a7 7 0 0 1-14 0c0-4 3-8 7-13z"/></svg>Toe-tany</h3>
+        <ul>
+          <li>Tany baiboho, maivana, lali-nofo ary salama no ilaina.</li>
+          <li>Ny loharano (rano ambanin'ny tany) tsy tokony latsaka ny 1,5 metatra.</li>
+          <li>Tokony ho voa-aro amin'ny rivotra mahery, tsy talaky rivotra.</li>
+        </ul>
+        <div class="stat-row">
+          <div class="stat-box"><div class="num">1,5 m</div><div class="lbl">HALALIN'NY LOHARANO FARAFAHAKELINY</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.1rem;">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Ny fotoana tsara indrindra mandritry ny taona</h3>
+      <p style="margin-bottom:0.4rem;">Ny kalandrie manaraka dia manondro ny fotoana fambolena (novambra–febroary) sy ny fotoana fandratsanana ho an'ny famokarana (jona–aogositra).</p>
+      <div class="calendar-strip" id="calStrip"></div>
+      <div class="cal-legend">
+        <span><span class="dot" style="background:var(--citrus)"></span>Fotoana fambolena</span>
+        <span><span class="dot" style="background:var(--leaf)"></span>Fandratsanana famokarana</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAMBOLY -->
+  <section id="famboly" class="panel">
+    <div class="section-head">
+      <span class="eyebrow">03 — Fambolena</span>
+      <h2>Kajio ny hazo ilaina sy ny fikarakarana<span class="lock-badge" id="fambolyLockTag">🔒 Premium — 10.000 Ar</span></h2>
+      <p>Ny elanelan'ny hazo dia miovaova arakaraka ny karazany. Safidio ny karazana voasarinao, ampidiro ny velaran-tanimbolenao, dia hahitanao avy hatrany hoe hazo firy no ilaina.</p>
+    </div>
+
+    <div class="locked-teaser" id="fambolyTeaser">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <h4>Fitaovana Premium voahidy</h4>
+      <p>Ny kajy elanelana amin'ny hazo sy ny torolàlana amin'ny fikarakarana dia fitaovana miditra amin'ny fandoavam-bola. Alefaso SMS ny ID appareilinao mba hahazoana kaody.</p>
+      <button class="btn btn-primary" onclick="openAuthModal('famboly')">Sokafy amin'ny 10.000 Ar</button>
+    </div>
+
+    <div id="fambolyPaidContent" style="display:none;">
+    <div class="calc-wrap">
+      <div class="calc-controls">
+        <label>Karazana voasary</label>
+        <div class="variety-choice" id="varietyChoice">
+          <div class="v-opt selected" data-density="277" data-space="6 x 6" data-sx="6" data-sy="6">
+            <span class="vname">Makirana sy pompilemosy</span>
+            <span class="vspace">6 x 6 m</span>
+          </div>
+          <div class="v-opt" data-density="330" data-space="5 x 6" data-sx="5" data-sy="6">
+            <span class="vname">Loranjy</span>
+            <span class="vspace">5 x 6 m</span>
+          </div>
+          <div class="v-opt" data-density="400" data-space="5 x 5" data-sx="5" data-sy="5">
+            <span class="vname">Mandarinina</span>
+            <span class="vspace">5 x 5 m</span>
+          </div>
+        </div>
+        <label>Velaran-tany</label>
+        <div class="area-input">
+          <input type="number" id="areaInput" value="1" min="0" step="0.1">
+          <span>hektara</span>
+        </div>
+        <div class="result-box">
+          <div>
+            <div class="rnum" id="resultNum">277</div>
+          </div>
+          <div class="rlbl">HAZO ILAINA<br>(≈ <span id="densityLbl">277</span> / ha)</div>
+        </div>
+      </div>
+      <div class="calc-visual">
+        <svg viewBox="0 0 200 160" id="gridSvg"></svg>
+        <div class="cap" id="gridCap">Sarin'ny fandaharan'ny hazo — elanelana 6 x 6 m</div>
+      </div>
+    </div>
+
+    <div class="section-head" style="border-top:1px solid var(--line); margin-top:2.6rem; padding-top:2.6rem;">
+      <span class="eyebrow">Fikarakarana</span>
+      <h2>Dingana manaraka ny fambolena</h2>
+    </div>
+
+    <div class="steps">
+      <div class="step"><span class="snum"></span>
+        <p><strong>Fikarakarana ny tany:</strong> Diovina sy asaina tsara ny tany alohan'ny fambolena, araka ny fepetra amboarina ho an'ny voly hazo fihinam-boa.</p>
+      </div>
+      <div class="step"><span class="snum"></span>
+        <p><strong>Fandavahana sy fanotofana:</strong> Ataovy lavaka lalina ampy, dia fenoina tany voavoatra tsara alohan'ny hamboly ny zana-kazo.</p>
+      </div>
+      <div class="step"><span class="snum"></span>
+        <p><strong>Fandrakofana:</strong> Rakofy bozaka ny tany manodidina ny hazo raha maina loatra ny andro, mba hitazomana ny hamandoana.</p>
+      </div>
+      <div class="step"><span class="snum"></span>
+        <p><strong>Fanondrahana:</strong> Tondrahana maraina raha mifanaraka amin'ny toetr'andro — indrindra raha mitondra voa ny hazo.</p>
+      </div>
+      <div class="step"><span class="snum"></span>
+        <p><strong>Fandratsanana:</strong> Omeo endrika kaopy (gobelet) ny hazo, 50–60 sm miala amin'ny tany. Ny fandratsanana ho an'ny famokarana dia atao amin'ny volana jona ka hatramin'ny aogositra.</p>
+      </div>
+      <div class="step"><span class="snum"></span>
+        <p><strong>Fanesorana voa:</strong> Ahintsana ny voa rehetra alohan'ny hazo mahatratra telo taona, mba hanomezana lalana ny fitomboan'ny hazo.</p>
+      </div>
+    </div>
+
+    <div class="section-head" style="border-top:1px solid var(--line); margin-top:2.6rem; padding-top:2.6rem;">
+      <span class="eyebrow">Kajy vola</span>
+      <h2>Tombana vola ilaina sy vokatra andrasana</h2>
+      <p>Ampidiro ny vidiny mifanaraka amin'ny toeranao mba hahitana tombana. Ianao ihany no mametraka ny isa, satria samy hafa ny vidin-javatra isaky ny faritra.</p>
+    </div>
+    <div class="fin-wrap">
+      <div class="fin-grid">
+        <div class="fin-field">
+          <label>Vidin'ny zana-kazo iray (Ar)</label>
+          <input type="number" id="finCostPlant" value="3000" min="0">
+        </div>
+        <div class="fin-field">
+          <label>Voa isaky ny hazo/taona (rehefa vokatra)</label>
+          <input type="number" id="finFruitPerTree" value="150" min="0">
+        </div>
+        <div class="fin-field">
+          <label>Vidin'ny voa iray (Ar)</label>
+          <input type="number" id="finPricePerFruit" value="200" min="0">
+        </div>
+      </div>
+      <div class="fin-results">
+        <div class="fin-box">
+          <div class="flbl">Vola ilaina amin'ny zana-kazo</div>
+          <div class="fnum" id="finInvest">0 Ar</div>
+        </div>
+        <div class="fin-box">
+          <div class="flbl">Vokatra tombanana isan-taona (rehefa vokatra)</div>
+          <div class="fnum" id="finRevenue">0 Ar</div>
+        </div>
+      </div>
+      <p class="fin-note">Tombana ankapobeny fotsiny ity, mifototra amin'ny isan'ny hazo voakajy tao amin'ny "Kajy elanelana" etsy ambony. Tsy tafiditra ao anatin'izy io ny sarany hafa (zezika, fanafody, asa tanana, sns).</p>
+    </div>
+    </div>
+  </section>
+
+  <!-- VOKATRA -->
+  <section id="vokatra" class="panel">
+    <div class="section-head">
+      <span class="eyebrow">04 — Vokatra</span>
+      <h2>Ny dianan'ny hazo hatramin'ny famokarana</h2>
+      <p>Rehefa vita ny fambolena sy ny fikarakarana voalohany, dia manaraka ny fotoana fiandrasana ny vokatra voalohany.</p>
+    </div>
+
+    <div class="lifecycle">
+      <div class="track"></div>
+      <div class="lc-point"><div class="node"></div><h4>Fambolena</h4><p>Zana-kazo apetraka</p></div>
+      <div class="lc-point"><div class="node"></div><h4>3–4 taona</h4><p>Vokatra voalohany</p></div>
+      <div class="lc-point"><div class="node"></div><h4>Isan-taona</h4><p>Fandratsanana Jona–Aogositra</p></div>
+      <div class="lc-point"><div class="node"></div><h4>40–60 taona</h4><p>Faharetan'ny hazo</p></div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:2rem;">
+      <div class="card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c-4-1-7-4-7-9 0-4 3-7 7-9 4 2 7 5 7 9 0 5-3 8-7 9z"/></svg>Fihotazana</h3>
+        <ul>
+          <li><strong style="color:var(--cream)">Vokatra voalohany:</strong> 3 ka hatramin'ny 4 taona aorian'ny namboly.</li>
+          <li><strong style="color:var(--cream)">Faharetan'ny hazo:</strong> 40 ka hatramin'ny 60 taona.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 8l9-5 9 5"/></svg>Fitehirizana</h3>
+        <p>Arahaba ny fepetra ankapobeny momba ny fitehirizana voankazo: toerana maivana, tsy mafana loatra, ary voa tsara mba hitazomana ny hatsarany aorian'ny fitsimponana.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIAGNOSTIKA -->
+  <section id="diagnostika" class="panel">
+    <div class="section-head">
+      <span class="eyebrow">05 — Fahasalaman'ny hazo</span>
+      <h2>Inona no hitanao eo amin'ny hazonao?<span class="lock-badge" id="diagnostikaLockTag">🔒 Premium — 10.000 Ar</span></h2>
+      <p>Safidio ny soritr'aretina mifanaraka amin'izay hitanao, dia hiseho eto ambany ny mety ho antony sy ny fomba fitsaboana.</p>
+    </div>
+
+    <div class="locked-teaser" id="diagnostikaTeaser">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <h4>Fitaovana Premium voahidy</h4>
+      <p>Ny fitiliana soritr'aretina sy ny torohevitra fitsaboana isaky ny aretina dia fitaovana miditra amin'ny fandoavam-bola. Alefaso SMS ny ID appareilinao mba hahazoana kaody.</p>
+      <button class="btn btn-primary" onclick="openAuthModal('diagnostika')">Sokafy amin'ny 10.000 Ar</button>
+    </div>
+
+    <div id="diagnostikaPaidContent" style="display:none;">
+    <div class="symptom-grid" id="symptomGrid">
+      <button class="symptom-btn" data-d="holabibaka">
+        <span class="sico">🦠</span>
+        <span class="stitle">Olatra fotsy ambanin'ny hoditra</span>
+        <span class="ssub">Mielakelaka ao ambanin'ny hoditry ny hazo, reraka sady maty ny hazo</span>
+      </button>
+      <button class="symptom-btn" data-d="kimanja">
+        <span class="sico">⚪</span>
+        <span class="stitle">Tasy fotsifotsy eo amin'ny ravina</span>
+        <span class="ssub">Eo amin'ny ravina, sampana ary voa; mangidy sady lo ny voankazo</span>
+      </button>
+      <button class="symptom-btn" data-d="molaly">
+        <span class="sico">⚫</span>
+        <span class="stitle">Rakotra mainty ny ravina</span>
+        <span class="ssub">Molaly manarona ny ravina, mahasarika vitsika</span>
+      </button>
+      <button class="symptom-btn" data-d="lali">
+        <span class="sico">🐛</span>
+        <span class="stitle">Olitra ao anaty voa</span>
+        <span class="ssub">Voa fotsy anaty, mihinsana sady mihalo</span>
+      </button>
+      <button class="symptom-btn" data-d="varanga">
+        <span class="sico">🪲</span>
+        <span class="stitle">Bibikely mitsentsitra ny hazo</span>
+        <span class="ssub">Varangabintsika na pondy, mahareraka ny hazo</span>
+      </button>
+      <button class="symptom-btn" data-d="olimpanjehy">
+        <span class="sico">🦗</span>
+        <span class="stitle">Bibikely mihinana ny ravina</span>
+        <span class="ssub">Olim-panjehy na anoano mitsentsitra sy mihinana ny ravina</span>
+      </button>
+    </div>
+
+    <div class="diagnosis-panel" id="diagPanel">
+      <span class="dtag" id="dtag">Aretina hita</span>
+      <h3 id="dtitle"></h3>
+      <div class="diag-cols">
+        <div>
+          <h5>Soritra</h5>
+          <ul id="dcauses"></ul>
+        </div>
+        <div>
+          <h5>Vahaolana</h5>
+          <ul id="dcure"></ul>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+  <!-- KAHIE / JOURNAL -->
+  <section id="kahie" class="panel">
+    <div class="section-head">
+      <span class="eyebrow">06 — Kahiko</span>
+      <h2>Ny kahie an-tsahanao</h2>
+      <p>Rakitro eto ny fanamarihana momba ny tanimbolenao — fambolena, fanondrahana, aretina hita, sns. Voarakitra ao anaty findainao ihany ny angona, ka miasa na tsy misy Internet.</p>
+    </div>
+
+    <div class="journal-form">
+      <label>Daty</label>
+      <input type="date" id="journalDate">
+      <label>Fanamarihana</label>
+      <textarea id="journalText" rows="3" placeholder="Ohatra: Namboly zana-kazo 20 teo amin'ny saha faha-2..."></textarea>
+      <button class="btn btn-primary" onclick="addJournalEntry()">Ampidiro ao amin'ny kahie</button>
+    </div>
+
+    <div class="journal-list" id="journalList"></div>
+  </section>
+
+</main>
+
+<footer>Fambolena Voasary by APP Mada — mpanampy an-tsaha ho an'ny mpamboly voasary eto Madagasikara</footer>
+
+<script>
+/* ---------- MONETIZATION / UNLOCK SYSTEM ---------- */
+const DEVICE_KEY = 'voasary_device_id_v1';
+const UNLOCK_KEY = 'voasary_unlocked_v1';
+const LOCKED_TABS = ['famboly','diagnostika'];
+let pendingTab = null;
+
+function getDeviceId(){
+  let id = localStorage.getItem(DEVICE_KEY);
+  if(!id){
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // No I,1,O,0 to avoid confusion
+    const part = () => Array.from({length:4},()=>chars[Math.floor(Math.random()*chars.length)]).join('');
+    id = `${part()}-${part()}`;
+    localStorage.setItem(DEVICE_KEY, id);
+  }
+  return id;
+}
+function isUnlocked(){ return localStorage.getItem(UNLOCK_KEY) === 'true'; }
+
+function openAuthModal(tabId){
+  pendingTab = tabId || null;
+  document.getElementById('displayDeviceId').textContent = getDeviceId();
+  document.getElementById('authInput').value = '';
+  document.getElementById('authOverlay').classList.add('show');
+}
+function closeAuthModal(){
+  document.getElementById('authOverlay').classList.remove('show');
+}
+function verifyCode(){
+  const raw = document.getElementById('authInput').value.trim().toUpperCase().replace(/ /g,'').replace(/-/g,'');
+  const devId = getDeviceId();
+  const [partAA, partBB] = devId.split('-');
+
+  // Cross-reverse verification logic (same scheme used across APP Mada apps)
+  const revAA = partAA.split('').reverse().join('');
+  const revBB = partBB.split('').reverse().join('');
+  const codePart1 = `0M${revBB}A9`;
+  const codePart2 = `0D${revAA}A6`;
+  const expectedClean = `${codePart1}${codePart2}`;
+  const expectedFull = `${codePart1}-${codePart2}`;
+
+  if(raw === expectedClean || raw === expectedFull){
+    localStorage.setItem(UNLOCK_KEY, 'true');
+    closeAuthModal();
+    updateLockUI();
+    alert("Misaotra! Voasokatra ny fitaovana Premium.");
+    if(pendingTab){ const t = pendingTab; pendingTab = null; goTo(t); }
+  } else {
+    alert("Kaody diso. Hamarino tsara. (Code incorrect)");
+  }
+}
+function updateLockUI(){
+  const unlocked = isUnlocked();
+  document.querySelectorAll('.lock-badge').forEach(b=>{ b.classList.toggle('hidden-badge', unlocked); });
+  document.querySelectorAll('.bottom-nav .btab').forEach(b=>{ b.classList.toggle('unlocked-hide', unlocked); });
+  const fp = document.getElementById('fambolyPaidContent');
+  const ft = document.getElementById('fambolyTeaser');
+  const dp = document.getElementById('diagnostikaPaidContent');
+  const dt = document.getElementById('diagnostikaTeaser');
+  if(fp) fp.style.display = unlocked ? 'block' : 'none';
+  if(ft) ft.style.display = unlocked ? 'none' : 'block';
+  if(dp) dp.style.display = unlocked ? 'block' : 'none';
+  if(dt) dt.style.display = unlocked ? 'none' : 'block';
+}
+// Silently prepare the device ID on load, without opening the modal
+getDeviceId();
+updateLockUI();
+
+/* ---------- TAB NAVIGATION ---------- */
+const tabs = document.querySelectorAll('.tab');
+const panels = document.querySelectorAll('.panel');
+function goTo(id){
+  if(LOCKED_TABS.includes(id) && !isUnlocked()){
+    openAuthModal(id);
+    return;
+  }
+  tabs.forEach(t=>t.classList.toggle('active', t.dataset.tab===id));
+  panels.forEach(p=>p.classList.toggle('active', p.id===id));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+tabs.forEach(t=>t.addEventListener('click', ()=>goTo(t.dataset.tab)));
+
+/* ---------- CALENDAR STRIP ---------- */
+const months = ['Jan','Feb','Mar','Apr','Mey','Jon','Jol','Aog','Sep','Okt','Nov','Des'];
+const plantMonths = ['Nov','Des','Jan','Feb'];
+const pruneMonths = ['Jon','Jol','Aog'];
+const calStrip = document.getElementById('calStrip');
+months.forEach(m=>{
+  const cell = document.createElement('div');
+  cell.className = 'cal-cell';
+  if(plantMonths.includes(m)) cell.classList.add('plant');
+  if(pruneMonths.includes(m)) cell.classList.add('prune');
+  cell.innerHTML = `<span>${m}</span>`;
+  calStrip.appendChild(cell);
+});
+
+/* ---------- SPACING CALCULATOR ---------- */
+const vOpts = document.querySelectorAll('.v-opt');
+const areaInput = document.getElementById('areaInput');
+const resultNum = document.getElementById('resultNum');
+const densityLbl = document.getElementById('densityLbl');
+const gridCap = document.getElementById('gridCap');
+const gridSvg = document.getElementById('gridSvg');
+
+function currentSelection(){
+  return document.querySelector('.v-opt.selected');
+}
+
+function renderGrid(sx, sy){
+  gridSvg.innerHTML = '';
+  const cols = 5, rows = 4;
+  const padding = 20;
+  const w = 200, h = 160;
+  const gapX = Math.max(sx, 3) * 3.6;
+  const gapY = Math.max(sy, 3) * 3.2;
+  const totalW = gapX*(cols-1);
+  const totalH = gapY*(rows-1);
+  const offX = (w-totalW)/2;
+  const offY = (h-totalH)/2;
+  const ns = 'http://www.w3.org/2000/svg';
+  for(let r=0;r<rows;r++){
+    for(let c=0;c<cols;c++){
+      const cx = offX + c*gapX;
+      const cy = offY + r*gapY;
+      const circle = document.createElementNS(ns,'circle');
+      circle.setAttribute('cx', cx);
+      circle.setAttribute('cy', cy);
+      circle.setAttribute('r', 4.5);
+      circle.setAttribute('fill', '#e8871e');
+      circle.setAttribute('opacity', '0.9');
+      gridSvg.appendChild(circle);
+      if(c<cols-1){
+        const line = document.createElementNS(ns,'line');
+        line.setAttribute('x1', cx); line.setAttribute('y1', cy);
+        line.setAttribute('x2', cx+gapX); line.setAttribute('y2', cy);
+        line.setAttribute('stroke', 'rgba(243,238,220,0.15)');
+        line.setAttribute('stroke-dasharray','2,2');
+        gridSvg.appendChild(line);
+      }
+    }
+  }
+}
+
+function updateCalc(){
+  const sel = currentSelection();
+  const density = parseFloat(sel.dataset.density);
+  const space = sel.dataset.space;
+  const sx = parseFloat(sel.dataset.sx);
+  const sy = parseFloat(sel.dataset.sy);
+  const area = parseFloat(areaInput.value) || 0;
+  const total = Math.round(density*area);
+  resultNum.textContent = total.toLocaleString('fr-FR');
+  densityLbl.textContent = density;
+  gridCap.textContent = `Sarin'ny fandaharan'ny hazo — elanelana ${space} m`;
+  renderGrid(sx, sy);
+}
+
+vOpts.forEach(opt=>{
+  opt.addEventListener('click', ()=>{
+    vOpts.forEach(o=>o.classList.remove('selected'));
+    opt.classList.add('selected');
+    updateCalc();
+  });
+});
+areaInput.addEventListener('input', updateCalc);
+updateCalc();
+
+/* ---------- DIAGNOSTIC TOOL ---------- */
+const diseaseData = {
+  holabibaka:{
+    title:"Holabibàka",
+    causes:[
+      "Misy olatra fotsy mielakelaka ao ambanin'ny oditra",
+      "Reraka ny hazo ary maty amin'ny farany",
+      "Tany mando loatra no mampiroborobo azy"
+    ],
+    cure:[
+      "Hamainina tsara ny tany manodidina ny hazo",
+      "Ongotana ary dorana ny hazo efa marary",
+      "Zana-kazo salama ihany no volena"
+    ]
+  },
+  kimanja:{
+    title:"Kimanja",
+    causes:[
+      "Misy tasy fotsifotsy eo amin'ny ravina, sampana ary ny voa",
+      "Mangidy ny voankazo",
+      "Mihalo ny voa voan'io aretina io"
+    ],
+    cure:[
+      "Esory sy dorana ny ravina/voa voan'ny aretina",
+      "Ampiasao fanafody miady amin'ny olatra araka ny torohevitry ny mpitsabo voly",
+      "Karakarao ny tany mba hihena ny hamandoana mifanaraka amin'ny aretina"
+    ]
+  },
+  molaly:{
+    title:"Areti-molaly",
+    causes:[
+      "Rakotra molaly mainty ny ravina",
+      "Vokatry ny famoahan'ny varangabintsika na pondy na ramerina ranoka",
+      "Manintona ny vitsika io ranoka io"
+    ],
+    cure:[
+      "Vonoy ireo bibikely mitondra ny aretina (varangabintsika, pondy, ramerina)",
+      "Diovy amin'ny fanafody miady amin'ny olatra ny faritra tratra"
+    ]
+  },
+  lali:{
+    title:"Lali-boakazo",
+    causes:[
+      "Olitra fotsy ao anaty voa",
+      "Mihalo ny voa ary mihintsana"
+    ],
+    cure:[
+      "Angony ny voa efa lo",
+      "Alevino 50 sm ambanin'ny tany ny voa voaangona mba hamono ny olitra"
+    ]
+  },
+  varanga:{
+    title:"Varangabintsika na pondy",
+    causes:[
+      "Mitsentsitra ny ranon-kazo ka mahareraka azy",
+      "Miteraka ranoka mamy izay mahasarika vitsika sy mety hitondra molaly"
+    ],
+    cure:[
+      "Lalorina solitany (pétrole) sy sakay ary savony gasy ny bibikely mpanimba",
+      "Averimberina araka ny filàna mandra-pahasalaman'ny hazo"
+    ]
+  },
+  olimpanjehy:{
+    title:"Olim-panjehy sy anoano",
+    causes:[
+      "Mihinana sy mitsentsitra ny ravina",
+      "Mety hampiraviravy tanana ny fitomboan'ny hazo raha be dia be"
+    ],
+    cure:[
+      "Angony ireo bibikely hita",
+      "Vonoy avy hatrany mba tsy hiparitahany"
+    ]
+  }
+};
+
+const symptomBtns = document.querySelectorAll('.symptom-btn');
+const diagPanel = document.getElementById('diagPanel');
+const dtitle = document.getElementById('dtitle');
+const dcauses = document.getElementById('dcauses');
+const dcure = document.getElementById('dcure');
+
+symptomBtns.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    symptomBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const d = diseaseData[btn.dataset.d];
+    dtitle.textContent = d.title;
+    dcauses.innerHTML = d.causes.map(c=>`<li>${c}</li>`).join('');
+    dcure.innerHTML = d.cure.map(c=>`<li>${c}</li>`).join('');
+    diagPanel.classList.add('show');
+    diagPanel.scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+});
+
+/* ---------- FINANCIAL ESTIMATOR ---------- */
+const finCostPlant = document.getElementById('finCostPlant');
+const finFruitPerTree = document.getElementById('finFruitPerTree');
+const finPricePerFruit = document.getElementById('finPricePerFruit');
+const finInvest = document.getElementById('finInvest');
+const finRevenue = document.getElementById('finRevenue');
+
+function fmtAr(n){ return Math.round(n).toLocaleString('fr-FR') + ' Ar'; }
+
+function updateFinance(){
+  const sel = currentSelection();
+  if(!sel) return;
+  const density = parseFloat(sel.dataset.density);
+  const area = parseFloat(areaInput.value) || 0;
+  const totalTrees = Math.round(density*area);
+  const cost = parseFloat(finCostPlant.value) || 0;
+  const fruitPerTree = parseFloat(finFruitPerTree.value) || 0;
+  const pricePerFruit = parseFloat(finPricePerFruit.value) || 0;
+
+  finInvest.textContent = fmtAr(totalTrees*cost);
+  finRevenue.textContent = fmtAr(totalTrees*fruitPerTree*pricePerFruit);
+}
+[finCostPlant, finFruitPerTree, finPricePerFruit].forEach(el=> el && el.addEventListener('input', updateFinance));
+const _origUpdateCalc = updateCalc;
+updateCalc = function(){ _origUpdateCalc(); updateFinance(); };
+updateFinance();
+
+/* ---------- KAHIE / FARM JOURNAL (offline localStorage) ---------- */
+const JOURNAL_KEY = 'voasary_journal_v1';
+const journalList = document.getElementById('journalList');
+const journalDate = document.getElementById('journalDate');
+const journalText = document.getElementById('journalText');
+
+function loadJournal(){
+  try{ return JSON.parse(localStorage.getItem(JOURNAL_KEY)) || []; }catch(e){ return []; }
+}
+function saveJournal(entries){ localStorage.setItem(JOURNAL_KEY, JSON.stringify(entries)); }
+
+function renderJournal(){
+  const entries = loadJournal().sort((a,b)=> (b.date||'').localeCompare(a.date||''));
+  if(entries.length===0){
+    journalList.innerHTML = '<div class="journal-empty">Mbola tsy misy fanamarihana voarakitra. Ampidiro ny voalohany etsy ambony.</div>';
+    return;
+  }
+  journalList.innerHTML = entries.map(e=>`
+    <div class="journal-entry">
+      <div>
+        <div class="jdate">${e.date || 'Tsy voafaritra'}</div>
+        <p>${e.text.replace(/</g,'&lt;')}</p>
+      </div>
+      <button onclick="deleteJournalEntry('${e.id}')">Fafao</button>
+    </div>
+  `).join('');
+}
+function addJournalEntry(){
+  const text = journalText.value.trim();
+  if(!text) return;
+  const entries = loadJournal();
+  entries.push({ id: Date.now().toString(36), date: journalDate.value, text });
+  saveJournal(entries);
+  journalText.value = '';
+  renderJournal();
+}
+function deleteJournalEntry(id){
+  saveJournal(loadJournal().filter(e=>e.id!==id));
+  renderJournal();
+}
+renderJournal();
+if(journalDate) journalDate.valueAsDate = new Date();
+</script>
+</body>
+</html>
